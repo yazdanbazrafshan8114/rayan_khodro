@@ -1,0 +1,11 @@
+{
+  "name": "رایان خودرو | مدیریت تعمیرگاه",
+  "short_name": "رایان خودرو",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#101318",
+  "theme_color": "#15191f",
+  "lang": "fa",
+  "dir": "rtl",
+  "icons": []
+}

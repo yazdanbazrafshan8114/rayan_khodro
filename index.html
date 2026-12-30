@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#15191f"><title>رایان خودرو | مدیریت تعمیرگاه</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><div class="logo">ر</div><div><b>رایان خودرو</b><small>سامانه مدیریت تعمیرگاه</small></div></div>
+  <div class="top-actions"><span class="role-pill">مدیر</span><button class="icon-btn" id="themeBtn" title="تغییر تم">◐</button></div>
+</header>
+<main>
+  <section class="welcome"><div><p>سامانه مدیریت تعمیرگاه</p><h1>داشبورد مدیریت</h1><span>مدیریت مشتریان، خودروها و سوابق سرویس</span></div><div class="welcome-mark">RK</div></section>
+  <section class="stats">
+    <article class="stat"><span>مشتریان</span><strong id="customerCount">۰</strong><small>مشتری ثبت‌شده</small></article>
+    <article class="stat"><span>خودروها</span><strong id="vehicleCount">۰</strong><small>خودروی ثبت‌شده</small></article>
+    <article class="stat"><span>نزدیک موعد</span><strong id="dueCount">۰</strong><small>یادآوری سرویس</small></article>
+    <article class="stat"><span>سوابق تعمیر</span><strong id="repairCount">۰</strong><small>ثبت انجام‌شده</small></article>
+  </section>
+  <nav class="tabs" aria-label="بخش‌ها">
+    <button class="tab active" data-page="dashboard">نمای کلی</button><button class="tab" data-page="customers">مشتریان</button><button class="tab" data-page="vehicles">خودروها</button><button class="tab" data-page="repairs">تعمیرات</button><button class="tab" data-page="settings">تنظیمات</button>
+  </nav>
+  <section id="dashboard" class="page active">
+    <div class="section-head"><div><h2>دسترسی سریع</h2><p>عملیات روزانه تعمیرگاه</p></div></div>
+    <div class="quick-grid">
+      <button class="quick" data-go="customers"><span>＋</span><b>ثبت مشتری</b><small>اطلاعات و شماره تماس</small></button>
+      <button class="quick" data-go="vehicles"><span>🚘</span><b>ثبت خودرو</b><small>پلاک و کیلومتر فعلی</small></button>
+      <button class="quick" data-go="repairs"><span>🔧</span><b>ثبت تعمیرات</b><small>ثبت سرویس انجام‌شده</small></button>
+    </div>
+    <div class="section-head"><div><h2>آخرین سوابق</h2><p>آخرین فعالیت‌های ثبت‌شده</p></div></div>
+    <div id="recentList" class="list empty">هنوز سابقه‌ای ثبت نشده است.</div>
+  </section>
+  <section id="customers" class="page">
+    <div class="section-head"><div><h2>ثبت مشتری</h2><p>اطلاعات تماس مشتری</p></div></div>
+    <form id="customerForm" class="form-card">
+      <label>نام و نام خانوادگی<input name="name" required placeholder="نام مشتری"></label>
+      <label>شماره موبایل<input name="phone" required inputmode="tel" pattern="09[0-9]{9}" placeholder="09xxxxxxxxx"></label>
+      <button class="primary">ثبت مشتری</button>
+    </form>
+    <div class="section-head"><h2>فهرست مشتریان</h2><input id="customerSearch" class="search" placeholder="جست‌وجو نام یا موبایل"></div><div id="customerList" class="list empty">مشتری‌ای ثبت نشده است.</div>
+  </section>
+  <section id="vehicles" class="page">
+    <div class="section-head"><div><h2>ثبت خودرو</h2><p>هر مشتری می‌تواند چند خودرو داشته باشد.</p></div></div>
+    <form id="vehicleForm" class="form-card">
+      <label>مالک خودرو<select name="customerId" id="vehicleCustomer" required><option value="">ابتدا مشتری ثبت کنید</option></select></label>
+      <label>مدل خودرو<select name="model"><option>پژو ۲۰۶</option><option>پژو ۲۰۷</option><option>پژو ۴۰۵</option><option>دنا و دنا پلاس</option><option>تارا</option><option>سمند</option><option>ساینا و کوییک</option><option>سایر</option></select></label>
+      <label>شماره پلاک<input name="plate" placeholder="مثلاً ۱۲ ب ۳۴۵ ایران ۶۳"></label>
+      <label>سال ساخت<input name="year" inputmode="numeric" placeholder="۱۴۰۱"></label>
+      <label>کیلومتر فعلی<input name="km" type="number" min="0" required placeholder="125000"></label>
+      <button class="primary">ثبت خودرو</button>
+    </form><div class="section-head"><h2>فهرست خودروها</h2></div><div id="vehicleList" class="list empty">خودرویی ثبت نشده است.</div>
+  </section>
+  <section id="repairs" class="page">
+    <div class="section-head"><div><h2>ثبت تعمیرات و سرویس</h2><p>سوابق هر خودرو مستقل نگهداری می‌شود.</p></div></div>
+    <form id="repairForm" class="form-card">
+      <label>خودرو<select name="vehicleId" id="repairVehicle" required><option value="">ابتدا خودرو ثبت کنید</option></select></label>
+      <label>نوع عملیات<select name="type"><option>تنظیم موتور</option><option>تعویض تسمه تایم</option><option>تعویض شمع و فیلتر</option><option>عیب‌یابی و دیاگ</option><option>سرویس دریچه گاز</option><option>سایر تعمیرات</option></select></label>
+      <label>کیلومتر هنگام سرویس<input name="km" type="number" min="0" required></label>
+      <label>توضیحات<textarea name="notes" rows="3" placeholder="شرح کار انجام‌شده"></textarea></label>
+      <button class="primary">ثبت سابقه</button>
+    </form><div class="section-head"><h2>سوابق ثبت‌شده</h2></div><div id="repairList" class="list empty">سابقه‌ای ثبت نشده است.</div>
+  </section>
+  <section id="settings" class="page">
+    <div class="section-head"><div><h2>تنظیمات سامانه</h2><p>تنظیمات اولیه قابل تغییر</p></div></div>
+    <div class="form-card">
+      <label>تم برنامه<select id="themeSelect"><option value="red">مشکی و قرمز</option><option value="blue">سفید و آبی</option><option value="navy">سرمه‌ای و نقره‌ای</option></select></label>
+      <label class="check"><input id="tuningReminder" type="checkbox" checked> یادآوری تنظیم موتور هر ۳۰٬۰۰۰ کیلومتر</label>
+      <label class="check"><input id="beltReminder" type="checkbox" checked> یادآوری تسمه تایم هر ۵۰٬۰۰۰ کیلومتر</label>
+      <p class="notice">یادآوری‌ها در این نسخه صرفاً بر اساس سوابق ثبت‌شده محاسبه و نمایش داده می‌شوند. ارسال پیامک و یادآوری خودکار آنلاین پس از اتصال سرویس پیامک و سرور فعال خواهد شد.</p>
+      <button id="saveSettings" class="primary">ذخیره تنظیمات</button>
+    </div>
+    <div class="section-head"><h2>دسترسی نمونه کارمند اول</h2></div>
+    <div class="list permissions"><div>ثبت مشتری <b class="yes">مجاز</b></div><div>ثبت خودرو <b class="yes">مجاز</b></div><div>ثبت تعمیرات <b class="yes">مجاز</b></div><div>ویرایش سوابق <b class="no">غیرمجاز</b></div><div>اطلاعات مالی <b class="no">غیرمجاز</b></div><div>گزارش مدیریتی <b class="no">غیرمجاز</b></div><div>مشاهده سوابق سرویس <b class="yes">مجاز</b></div></div>
+  </section>
+  <footer>رایان خودرو · نسخه اولیه قابل توسعه <span>اطلاعات این نسخه روی همین مرورگر ذخیره می‌شود.</span></footer>
+</main>
+<script src="app.js"></script>
+</body></html>
