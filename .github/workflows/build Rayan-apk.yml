@@ -46,17 +46,12 @@ jobs:
           gradle-version: '8.9'
       - name: Extract Android project
         run: unzip -q rayan_khodro_android_github_build.zip -d source
-      
-      - name: Show project folders
-        run: |
-          echo "Project structure:"
-          find source -maxdepth 5 -type d
-          echo "Asset files:"
-          find source -type f | grep -Ei 'index.html|app.js|style.css'
 
       - name: Update app assets
         run: |
-          find source -type f -iname "index.html"
+          cp index.html source/app/src/main/assets/index.html
+          cp app.js source/app/src/main/assets/app.js
+          cp style.css source/app/src/main/assets/style.css
       - name: Build APK
         run: gradle -p source assembleDebug
 
