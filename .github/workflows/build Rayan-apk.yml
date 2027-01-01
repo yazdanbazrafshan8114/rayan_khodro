@@ -44,9 +44,13 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
-
       - name: Extract Android project
         run: unzip -q rayan_khodro_android_github_build.zip -d source
+      - name: Update app assets
+        run: |
+          cp index.html source/App/Src/Assets/Index.html
+          cp app.js source/App/Src/Assets/App.js
+          cp style.css source/App/Src/Assets/Style.css
 
       - name: Build APK
         run: gradle -p source assembleDebug
